@@ -89,7 +89,7 @@
     ov.innerHTML =
       '<div id="kv-report-card">' +
         '<h3>Report an issue</h3>' +
-        '<p class="kv-sub">Spotted a bug, a wrong answer, or something confusing? Tell us — it goes straight to the Knovay team.</p>' +
+        '<p class="kv-sub">Spotted a bug, a wrong answer, or something confusing? Tell us — it goes straight to the Knovay team. <a href="https://knovay.com/privacy.html" target="_blank" rel="noopener">Privacy</a></p>' +
         '<div class="kv-row">' +
           '<label for="kv-msg">Your comment</label>' +
           '<textarea id="kv-msg" placeholder="Describe the issue…"></textarea>' +

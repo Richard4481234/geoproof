@@ -337,7 +337,8 @@
       var footer=document.createElement('footer'); footer.className='gp-footer';
       footer.innerHTML='<span>GeoProof <span class="gp-foot-sm">- interactive geometry explorers</span></span>'
         +'<span class="gp-dot gp-foot-sm">&middot;</span><span class="gp-foot-sm">&copy; 2026</span>'
-        +'<span class="gp-dot gp-foot-sm">&middot;</span><span class="gp-foot-sm">Press ? for shortcuts</span>';
+        +'<span class="gp-dot gp-foot-sm">&middot;</span><span class="gp-foot-sm">Press ? for shortcuts</span>'
+        +'<span class="gp-dot">&middot;</span><a href="https://knovay.com/privacy.html">Privacy</a>';
       document.body.appendChild(footer);
 
       var tb=document.getElementById('gp-theme-btn'); paintTheme(tb,curTheme());
