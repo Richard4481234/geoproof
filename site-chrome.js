@@ -293,7 +293,7 @@
 
   function ready(fn){ if(document.body) fn(); else document.addEventListener('DOMContentLoaded',fn); }
 
-  // ---- cross-product "labs" switcher (Knovay hub / GeoProof / Physica) ----
+  // ---- cross-product "labs" switcher (Knovay hub and every Knovay lab) ----
   function labSwitcherHTML(current){
     function item(href, name, ic, col, tint){
       var cur = (name === current);
@@ -310,6 +310,8 @@
       + item('https://geoproof.knovay.com/', 'GeoProof',    '△', '#378ADD', 'rgba(55,138,221,.16)')
       + item('https://physica.knovay.com/',  'Physica',     '⚛', '#a774f4', 'rgba(167,116,244,.16)')
       + item('https://calculo.knovay.com/',  'Calculo',     '∫', '#12b886', 'rgba(18,184,134,.16)')
+      + item('https://uil.knovay.com/',      'UIL Practice', '✎', '#c99400', 'rgba(247,198,0,.22)')
+      + item('https://knovay.com/games/',    'Math Games',  '⚄', '#d05a5a', 'rgba(233,138,138,.2)')
       + '</div></div>';
   }
   function wireLabSwitcher(){
