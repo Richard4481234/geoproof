@@ -330,7 +330,7 @@
       + item('https://calculo.knovay.com/',  'Calculo',     '∫', '#12b886', 'rgba(18,184,134,.16)')
       + item('https://uil.knovay.com/',      'UIL Practice', '✎', '#c99400', 'rgba(247,198,0,.22)')
       + item('https://knovay.com/games/',    'Math Games',  '⚄', '#d05a5a', 'rgba(233,138,138,.2)')
-      + item('https://knovay.com/settings/', 'Settings',    '⚙︎', '#4a5565', 'rgba(74,85,101,.14)')
+      + item('https://knovay.com/settings/', 'Settings',    '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M10.23 4.61 L10.43 1.52 L13.57 1.52 L13.77 4.61 L15.97 5.52 L18.31 3.48 L20.52 5.69 L18.48 8.03 L19.39 10.23 L22.48 10.43 L22.48 13.57 L19.39 13.77 L18.48 15.97 L20.52 18.31 L18.31 20.52 L15.97 18.48 L13.77 19.39 L13.57 22.48 L10.43 22.48 L10.23 19.39 L8.03 18.48 L5.69 20.52 L3.48 18.31 L5.52 15.97 L4.61 13.77 L1.52 13.57 L1.52 10.43 L4.61 10.23 L5.52 8.03 L3.48 5.69 L5.69 3.48 L8.03 5.52 Z M15.7 12 A3.7 3.7 0 1 0 8.3 12 A3.7 3.7 0 1 0 15.7 12 Z"/></svg>', '#4a5565', 'rgba(74,85,101,.14)')
       + '</div></div>';
   }
   function wireLabSwitcher(){
