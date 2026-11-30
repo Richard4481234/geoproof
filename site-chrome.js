@@ -67,7 +67,12 @@
   // ---- theme (set ASAP to limit flash) ----
   var TK='gp:theme';
   function sysDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
-  function curTheme(){ try{var t=localStorage.getItem(TK); if(t==='dark'||t==='light') return t;}catch(e){} return 'light'; }
+  // knovay.com/settings/ keeps one look for every Knovay site in the kv_look cookie ("<device|light|dark>-<size>");
+  // it wins over this lab's own choice, and the Dark/Light button here changes it for every site.
+  function lookCookie(){ try{ var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/); return m?decodeURIComponent(m[1]).split('-'):[]; }catch(e){ return []; } }
+  function curTheme(){ var c=lookCookie()[0]; if(c==='dark'||c==='light') return c; if(c==='device') return sysDark()?'dark':'light';
+    try{var t=localStorage.getItem(TK); if(t==='dark'||t==='light') return t;}catch(e){} return 'light'; }
+  function saveLook(t){ try{ localStorage.setItem(TK,t); }catch(e){} try{ var z=lookCookie()[1]||'100'; document.cookie='kv_look='+t+'-'+z+'; Domain=knovay.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure'; }catch(e){} }
   function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); }
   applyTheme(curTheme());
   function themeIco(t){ return t==='dark'?'☀':'☾'; }
@@ -325,6 +330,7 @@
       + item('https://calculo.knovay.com/',  'Calculo',     '∫', '#12b886', 'rgba(18,184,134,.16)')
       + item('https://uil.knovay.com/',      'UIL Practice', '✎', '#c99400', 'rgba(247,198,0,.22)')
       + item('https://knovay.com/games/',    'Math Games',  '⚄', '#d05a5a', 'rgba(233,138,138,.2)')
+      + item('https://knovay.com/settings/', 'Settings',    '⚙︎', '#4a5565', 'rgba(74,85,101,.14)')
       + '</div></div>';
   }
   function wireLabSwitcher(){
@@ -372,7 +378,7 @@
       var tb=document.getElementById('gp-theme-btn'); paintTheme(tb,curTheme());
       tb.addEventListener('click',function(){
         var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-        applyTheme(t); try{localStorage.setItem(TK,t);}catch(e){} paintTheme(tb,t);
+        applyTheme(t); saveLook(t); paintTheme(tb,t);
       });
     }
     // account control (Sign in / Log out) + usage counter — Firebase-backed.
@@ -481,7 +487,7 @@
     var k=e.key;
     if(k==='?'){ gpShortcuts(); e.preventDefault(); return; }
     if(k==='Escape'){ var ke=document.getElementById('gp-keys'); if(ke){ ke.parentNode.removeChild(ke); } return; }
-    if(k==='t'||k==='T'){ var nt=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; applyTheme(nt); try{ localStorage.setItem(TK,nt); }catch(_){ } var b=document.getElementById('gp-theme-btn'); if(b) paintTheme(b,nt); e.preventDefault(); return; }
+    if(k==='t'||k==='T'){ var nt=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; applyTheme(nt); saveLook(nt); var b=document.getElementById('gp-theme-btn'); if(b) paintTheme(b,nt); e.preventDefault(); return; }
     if(k==='r'||k==='R'){ gpRandom(); e.preventDefault(); return; }
     var isVisual=/-Visual\.html$/i.test(location.pathname.split('/').pop()||'');
     if(isVisual){

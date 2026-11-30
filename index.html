@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>/*gp-noflash*/(function(){try{var t=localStorage.getItem('gp:theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>/*gp-noflash*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([a-z]+)/),c=m&&m[1],t=c==='dark'||c==='light'?c:c==='device'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):localStorage.getItem('gp:theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeoProof — Interactive Geometry Explorers</title>
 <meta name="description" content="Explore 73 interactive, proof-backed geometry theorems — drag the figure and watch each one hold, live. Pick a topic or search.">
