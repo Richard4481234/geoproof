@@ -98,6 +98,17 @@
     '.gp-brand svg{display:block;}','.gp-brand:hover{opacity:0.78;}',
     '.gp-nav{display:flex;align-items:center;gap:18px;}',
     '.gp-nav a{text-decoration:none;color:#555;font-size:14px;font-weight:500;}','.gp-nav a:hover{color:#1a1a1a;}',
+    '.gp-links{display:flex;align-items:center;gap:18px;}',
+    '.gp-more{display:none;align-items:center;justify-content:center;border:1.5px solid #cfcfcf;background:#fff;cursor:pointer;font-size:16px;line-height:1;color:#1a1a1a;padding:8px 11px;border-radius:999px;font-family:inherit;}',
+    '.gp-more:hover{border-color:#1a1a1a;}',
+    '@media(max-width:820px){.gp-more{display:inline-flex;}',
+      '.gp-links{display:none;position:absolute;top:calc(100% + 6px);right:12px;flex-direction:column;align-items:stretch;gap:2px;min-width:190px;',
+      'background:#fff;border:1px solid #e6e6e8;border-radius:12px;box-shadow:0 16px 42px -12px rgba(0,0,0,.28);padding:6px;z-index:1100;}',
+      '.gp-nav.gp-more-open .gp-links{display:flex;}',
+      '.gp-links a,.gp-links .gp-acct-wrap{padding:10px 12px;border-radius:8px;text-align:left;}','.gp-links a:hover{background:#f2f2f4;}',
+      '.gp-nav .gp-links a.gp-hide-sm{display:block !important;}',
+      '.gp-links .gp-acct-wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #eeeef0;margin-top:4px;padding:6px 0 0;border-radius:0;}',
+      '.gp-links .gp-acct-name{padding:10px 12px;}','.gp-links .gp-acct-out{margin-right:8px;}','.gp-links .gp-acct-in{flex:1;}}',
     '.gp-switch{position:relative;display:inline-flex;}',
     '.gp-switch-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #cfcfcf;background:#fff;cursor:pointer;font-size:14px;font-weight:600;line-height:1;color:#1a1a1a;padding:8px 13px;border-radius:999px;font-family:inherit;}',
     '.gp-switch-btn:hover{border-color:#1a1a1a;}','.gp-switch-btn svg{display:block;}','.gp-switch-chev{font-size:10px;color:#8a8a8f;transition:transform .15s;}',
@@ -158,6 +169,8 @@
     D+'.gp-brand,'+D+'.gp-brand span{color:#f0f0f2 !important;}',
     D+'.gp-brand svg polygon{stroke:#f0f0f2 !important;}',
     D+'.gp-nav a{color:#aeb2bb !important;}',D+'.gp-nav a:hover{color:#fff !important;}',
+    D+'.gp-more{background:#2a2d35 !important;border-color:#3a3d45 !important;color:#e6e6e8 !important;}',
+    D+'.gp-links{background:transparent;}','@media(max-width:820px){'+D+'.gp-links{background:#1f2127 !important;border-color:#2e3138 !important;box-shadow:0 16px 42px -12px rgba(0,0,0,.6) !important;}'+D+'.gp-links a:hover{background:#2a2d35 !important;}'+D+'.gp-links .gp-acct-wrap{border-top-color:#2e3138 !important;}}',
     D+'.gp-theme{background:#2a2d35 !important;border-color:#3a3d45 !important;color:#e6e6e8 !important;}',
     D+'.gp-theme:hover{border-color:#6b6f78 !important;}',
     D+'.gp-switch-btn{background:#2a2d35 !important;border-color:#3a3d45 !important;color:#e6e6e8 !important;}',
@@ -322,6 +335,16 @@
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && sw.classList.contains('open')){ sw.classList.remove('open'); btn.setAttribute('aria-expanded','false'); } });
   }
 
+  // narrow screens: Paths, Quiz, About and the account link fold into a menu behind the ☰ button
+  function wireMoreMenu(){
+    var nav = document.querySelector('.gp-nav'), btn = document.getElementById('gp-more-btn');
+    if(!nav || !btn) return;
+    function close(){ nav.classList.remove('gp-more-open'); btn.setAttribute('aria-expanded','false'); }
+    btn.addEventListener('click', function(e){ e.stopPropagation(); var open = nav.classList.toggle('gp-more-open'); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+    document.addEventListener('click', function(e){ var l = document.getElementById('gp-links'); if(nav.classList.contains('gp-more-open') && !(l && l.contains(e.target)) && e.target !== btn) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && nav.classList.contains('gp-more-open')){ close(); btn.focus(); } });
+  }
+
   ready(function(){
     // these run in every mode (incl. embed): light diagram canvas + keyboard a11y
     Array.prototype.forEach.call(document.querySelectorAll('svg:not(.panel-icon)'),function(s){ s.classList.add('gp-canvas'); });
@@ -331,10 +354,13 @@
     if(!document.querySelector('.gp-header')){
       var header=document.createElement('header'); header.className='gp-header';
       header.innerHTML='<a class="gp-brand" href="index.html">'+logo+'<span>GeoProof</span></a>'
-        +'<nav class="gp-nav">'+labSwitcherHTML('GeoProof')+'<a class="gp-hide-sm" href="index.html">All explorers</a><a href="paths.html">Paths</a><a href="quiz.html">Quiz</a><a href="about.html">About</a>'
+        +'<nav class="gp-nav">'+labSwitcherHTML('GeoProof')
+        +'<div class="gp-links" id="gp-links"><a class="gp-hide-sm" href="index.html">All explorers</a><a href="paths.html">Paths</a><a href="quiz.html">Quiz</a><a href="about.html">About</a></div>'
+        +'<button class="gp-more" id="gp-more-btn" type="button" aria-label="More pages" aria-expanded="false" aria-controls="gp-links">&#9776;</button>'
         +'<button class="gp-theme" id="gp-theme-btn" type="button" aria-label="Toggle dark mode"></button></nav>';
       document.body.insertBefore(header, document.body.firstChild);
       wireLabSwitcher();
+      wireMoreMenu();
 
       var footer=document.createElement('footer'); footer.className='gp-footer';
       footer.innerHTML='<span>GeoProof <span class="gp-foot-sm">- interactive geometry explorers</span></span>'

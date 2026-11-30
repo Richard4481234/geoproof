@@ -63,9 +63,12 @@ function buildAccountControl(nav){
   var wrap = document.createElement("span");
   wrap.id = "gp-acct-wrap";
   wrap.className = "gp-acct-wrap";
-  // insert just before the theme toggle so it sits at the end of the nav links
+  // at the end of the page links (which fold into the ☰ menu on narrow screens),
+  // else just before the theme toggle
+  var links = nav.querySelector("#gp-links");
   var themeBtn = nav.querySelector("#gp-theme-btn");
-  if (themeBtn) nav.insertBefore(wrap, themeBtn); else nav.appendChild(wrap);
+  if (links) links.appendChild(wrap);
+  else if (themeBtn) nav.insertBefore(wrap, themeBtn); else nav.appendChild(wrap);
 
   onAuthStateChanged(auth, function(user){
     if (user){
