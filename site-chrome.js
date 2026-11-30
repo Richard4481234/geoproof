@@ -319,7 +319,7 @@
       + '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.6"/><path d="M7 16.5 L12 7.5 L17 16.5" stroke="#378ADD" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'
       + '<span>' + current + '</span><span class="gp-switch-chev">▾</span></button>'
       + '<div class="gp-switch-menu" role="menu">'
-      + item('https://knovay.com/',          'Knovay home', '⌂', '#5b6cf0', 'rgba(120,140,230,.16)')
+      + item('https://knovay.com/',          'Knovay home', '<svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg>', '#12305a', 'transparent')
       + item('https://geoproof.knovay.com/', 'GeoProof',    '△', '#378ADD', 'rgba(55,138,221,.16)')
       + item('https://physica.knovay.com/',  'Physica',     '⚛', '#a774f4', 'rgba(167,116,244,.16)')
       + item('https://calculo.knovay.com/',  'Calculo',     '∫', '#12b886', 'rgba(18,184,134,.16)')
