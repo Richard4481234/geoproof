@@ -101,8 +101,7 @@ function paintVisits(n){
   if (hero) hero.textContent = Number(n).toLocaleString();
 }
 function buildVisitCounter(footer){
-  // Visit counts are no longer shown on the pages themselves — they live on the
-  // Knovay stats dashboard (knovay.com/dashboard.html). Counting still runs in
+  // Visit counts are no longer shown on the pages themselves. Counting still runs in
   // countVisit(); this just no longer paints a footer figure.
 }
 
