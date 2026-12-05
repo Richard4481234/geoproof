@@ -1,4 +1,4 @@
-/* GeoProof shared site chrome — favicon, fixed top nav, footer, per-visual prev/next,
+/* GeoProof shared site chrome — favicon, top nav under the Knovay strip, footer, per-visual prev/next,
    shared favorites, and a dark-mode toggle. Include once per page with:
    <script defer src="site-chrome.js"></script>. Overlays via fixed positioning. */
 (function(){
@@ -95,16 +95,17 @@
 
   // ---- styles ----
   var light=[
-    '.gp-header{position:fixed;top:0;left:0;right:0;height:54px;z-index:1000;display:flex;align-items:center;',
-      'justify-content:space-between;padding:0 18px;background:rgba(255,255,255,0.9);',
-      'backdrop-filter:saturate(180%) blur(8px);-webkit-backdrop-filter:saturate(180%) blur(8px);',
-      'border-bottom:1px solid #e6e6e8;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;}',
-    '.gp-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#1a1a1a;font-weight:700;font-size:17px;letter-spacing:-0.01em;}',
-    '.gp-brand svg{display:block;}','.gp-brand:hover{opacity:0.78;}',
-    '.gp-nav{display:flex;align-items:center;gap:18px;}',
-    '.gp-nav a{text-decoration:none;color:#555;font-size:14px;font-weight:500;}','.gp-nav a:hover{color:#1a1a1a;}',
+    '.gp-header{position:fixed;top:0;left:0;right:0;height:60px;z-index:1000;display:flex;align-items:center;',
+      'justify-content:space-between;padding:0 max(24px,calc(50% - 558px));background:#ffffff;',
+      'border-bottom:1px solid #D9DEE5;font-family:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-sizing:border-box;}',
+    'html.gp-has-strip .gp-header{top:40px;}',
+    '.gp-header *{font-family:inherit;}',
+    '.gp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1C2430;font-weight:800;font-size:21px;letter-spacing:-0.01em;}',
+    '.gp-brand svg{display:block;width:32px;height:32px;}','.gp-brand:hover span{text-decoration:underline;text-decoration-color:#1F6FB2;text-decoration-thickness:2px;text-underline-offset:4px;}',
+    '.gp-nav{display:flex;align-items:center;gap:20px;}',
+    '.gp-nav a{text-decoration:none;color:#4A5565;font-size:16px;font-weight:600;}','.gp-nav a:hover{color:#1C2430;}',
     '.gp-links{display:flex;align-items:center;gap:18px;}',
-    '.gp-more{display:none;align-items:center;justify-content:center;border:1.5px solid #cfcfcf;background:#fff;cursor:pointer;font-size:16px;line-height:1;color:#1a1a1a;padding:8px 11px;border-radius:999px;font-family:inherit;}',
+    '.gp-more{display:none;align-items:center;justify-content:center;border:1.5px solid #D9DEE5;background:#fff;cursor:pointer;font-size:16px;line-height:1;color:#1C2430;padding:8px 11px;border-radius:6px;font-family:inherit;}',
     '.gp-more:hover{border-color:#1a1a1a;}',
     '@media(max-width:820px){.gp-more{display:inline-flex;}',
       '.gp-links{display:none;position:absolute;top:calc(100% + 6px);right:12px;flex-direction:column;align-items:stretch;gap:2px;min-width:190px;',
@@ -115,23 +116,27 @@
       '.gp-links .gp-acct-wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #eeeef0;margin-top:4px;padding:6px 0 0;border-radius:0;}',
       '.gp-links .gp-acct-name{padding:10px 12px;}','.gp-links .gp-acct-out{margin-right:8px;}','.gp-links .gp-acct-in{flex:1;}}',
     '.gp-switch{position:relative;display:inline-flex;}',
-    '.gp-switch-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #cfcfcf;background:#fff;cursor:pointer;font-size:14px;font-weight:600;line-height:1;color:#1a1a1a;padding:8px 13px;border-radius:999px;font-family:inherit;}',
-    '.gp-switch-btn:hover{border-color:#1a1a1a;}','.gp-switch-btn svg{display:block;}','.gp-switch-chev{font-size:10px;color:#8a8a8f;transition:transform .15s;}',
+    '.gp-switch-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #D9DEE5;background:#fff;cursor:pointer;font-size:15px;font-weight:600;line-height:1;color:#1C2430;padding:6px 12px 6px 7px;border-radius:6px;font-family:inherit;}',
+    '.gp-switch-btn:hover{border-color:#1F6FB2;}','.gp-switch-btn svg{display:block;width:22px;height:22px;}','.gp-switch-chev{font-size:10px;color:#8a8a8f;transition:transform .15s;}',
     '.gp-switch.open .gp-switch-chev{transform:rotate(180deg);}',
-    '.gp-switch-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:186px;background:#fff;border:1px solid #e6e6e8;border-radius:12px;box-shadow:0 16px 42px -12px rgba(0,0,0,.28);padding:6px;display:none;z-index:1100;}',
+    '.gp-switch-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:200px;background:#fff;border:1px solid #D9DEE5;border-radius:8px;box-shadow:0 16px 42px -12px rgba(0,0,0,.28);padding:6px;display:none;z-index:1100;}',
     '.gp-switch.open .gp-switch-menu{display:block;}',
-    '.gp-switch-menu a{display:flex !important;align-items:center;gap:10px;padding:9px 11px;border-radius:8px;text-decoration:none;color:#1a1a1a !important;font-size:14px;font-weight:500;}',
-    '.gp-switch-menu a:hover{background:#f2f4f8;}',
+    '.gp-switch-menu a{display:flex !important;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;text-decoration:none;color:#1C2430 !important;font-size:15.5px;font-weight:600;}',
+    '.gp-switch-menu a:hover{background:#F3F5F8;}',
     '.gp-sw-ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;flex:none;line-height:1;}',
-    '.gp-sw-current{font-weight:700 !important;}','.gp-sw-current .gp-sw-tick{margin-left:auto;color:#378ADD;font-size:13px;}',
-    '.gp-theme{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #cfcfcf;background:#ffffff;cursor:pointer;font-size:15px;font-weight:700;line-height:1;color:#1a1a1a;padding:10px 20px;border-radius:999px;font-family:inherit;}',
-    '.gp-theme:hover{border-color:#1a1a1a;color:#1a1a1a;}',
-    '.gp-footer{position:fixed;bottom:0;left:0;right:0;min-height:40px;z-index:1000;display:flex;flex-wrap:wrap;',
-      'align-items:center;justify-content:center;gap:8px;padding:8px 18px;background:#ffffff;',
-      'border-top:1px solid #ececee;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;color:#8a8a8f;box-sizing:border-box;}',
-    '.gp-footer a{color:#666;text-decoration:none;}','.gp-footer a:hover{color:#1a1a1a;text-decoration:underline;}',
-    '.gp-dot{color:#ccc;}',
-    'html:not(.gp-embed) body{padding-top:54px !important;padding-bottom:48px !important;}',
+    '.gp-sw-current{font-weight:700 !important;}','.gp-sw-current .gp-sw-tick{margin-left:auto;color:#1F6FB2;font-size:13px;}',
+    '.gp-theme{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #D9DEE5;background:#ffffff;cursor:pointer;font-size:15px;font-weight:600;line-height:1;color:#1C2430;padding:9px 14px;border-radius:6px;font-family:inherit;}',
+    '.gp-theme:hover{border-color:#1F6FB2;color:#1C2430;}',
+    '.gp-footer{flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:40px;',
+      'padding:18px 24px 20px;background:#0B1F3A;font-family:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;color:#9FB0C8;box-sizing:border-box;}',
+    '.gp-footer a{color:#E6ECF5;text-decoration:none;}','.gp-footer a:hover{color:#fff;text-decoration:underline;}',
+    '.gp-footer b{color:#fff;font-weight:700;}','.gp-footer svg{width:20px;height:20px;display:block;}','.gp-foot-mark{display:inline-flex;align-items:center;gap:8px;}',
+    '.gp-dot{color:#3B5378;}',
+    'html:not(.gp-embed) body{padding-top:60px !important;padding-bottom:0 !important;flex-wrap:wrap;}',
+    'html.gp-has-strip:not(.gp-embed) body{padding-top:100px !important;}',
+    'html.gp-has-strip .kv-strip{position:absolute;top:0;left:0;right:0;}',
+    'html.gp-embed .kv-strip{display:none;}',
+    '@media(max-width:700px){.gp-footer{padding-bottom:76px;}.gp-header{padding:0 14px;}}',
     '.handle:focus{outline:none;}',
     '.handle:focus-visible{stroke-width:3.6px;filter:drop-shadow(0 0 2.5px rgba(26,26,26,0.55));}',
     '.gp-exnav{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:24px auto 8px;',
@@ -157,7 +162,7 @@
     '.gp-keys-row{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13.5px;color:#555555;margin:9px 0;}',
     '.gp-keys kbd{display:inline-block;min-width:20px;text-align:center;background:#f0f0f2;border:1px solid #d8d8d8;border-bottom-width:2px;border-radius:6px;padding:2px 7px;font-family:inherit;font-size:12px;font-weight:700;color:#333333;}',
     '.gp-keys-hint{margin-top:14px;font-size:11.5px;color:#999999;text-align:center;}',
-    '@media(max-width:520px){.gp-nav{gap:13px;}.gp-hide-sm{display:none !important;}.gp-footer{font-size:11.5px;gap:6px;}',
+    '@media(max-width:520px){.gp-nav{gap:13px;}.gp-hide-sm{display:none !important;}.gp-footer{font-size:13.5px;gap:4px 8px;}',
       '.gp-foot-sm{display:none !important;}.gp-ex-t{display:none;}.gp-ex-prev,.gp-ex-next{max-width:none;}',
       '.gp-th-t{display:none;}.gp-theme{padding:8px 11px;font-size:16px;}}',
     '.gp-zoom-host{position:relative;overflow:hidden;}',
@@ -169,10 +174,10 @@
   ];
   var D='html[data-theme=dark] ';
   var dark=[
-    D+'body{background:#14151a !important;color:#e6e6e8 !important;}',
-    D+'.gp-header{background:rgba(24,25,30,0.86) !important;border-bottom-color:#2c2e36 !important;}',
+    D+'body:not(.lab-home){background:#14151a !important;color:#e6e6e8 !important;}',
+    D+'.gp-header{background:#152130 !important;border-bottom-color:#2A3748 !important;}',
     D+'.gp-brand,'+D+'.gp-brand span{color:#f0f0f2 !important;}',
-    D+'.gp-brand svg polygon{stroke:#f0f0f2 !important;}',
+    
     D+'.gp-nav a{color:#aeb2bb !important;}',D+'.gp-nav a:hover{color:#fff !important;}',
     D+'.gp-more{background:#2a2d35 !important;border-color:#3a3d45 !important;color:#e6e6e8 !important;}',
     D+'.gp-links{background:transparent;}','@media(max-width:820px){'+D+'.gp-links{background:#1f2127 !important;border-color:#2e3138 !important;box-shadow:0 16px 42px -12px rgba(0,0,0,.6) !important;}'+D+'.gp-links a:hover{background:#2a2d35 !important;}'+D+'.gp-links .gp-acct-wrap{border-top-color:#2e3138 !important;}}',
@@ -182,8 +187,8 @@
     D+'.gp-switch-btn:hover{border-color:#6b6f78 !important;}',D+'.gp-switch-chev{color:#9aa0a6 !important;}',
     D+'.gp-switch-menu{background:#1f2127 !important;border-color:#2e3138 !important;box-shadow:0 16px 42px -12px rgba(0,0,0,.6) !important;}',
     D+'.gp-switch-menu a{color:#e6e6e8 !important;}',D+'.gp-switch-menu a:hover{background:#2a2d35 !important;}',
-    D+'.gp-footer{background:#181920 !important;border-top-color:#2c2e36 !important;color:#8a8d96 !important;}',
-    D+'.gp-footer a{color:#aeb2bb !important;}',D+'.gp-dot{color:#3a3d45 !important;}',
+    D+'.gp-footer{background:#0B1F3A !important;color:#9FB0C8 !important;}',
+    D+'.gp-footer a{color:#E6ECF5 !important;}',D+'.gp-dot{color:#3B5378 !important;}',
     D+'.gp-exnav{background:#1f2127 !important;border-color:#2e3138 !important;}',
     D+'.gp-exnav a{color:#aeb2bb !important;}',D+'.gp-exnav a:hover{color:#fff !important;}',
     D+'.gp-ex-fav{background:#2a2d35 !important;border-color:#3a3d45 !important;color:#cfd2d8 !important;}',
@@ -277,9 +282,7 @@
   ];
   var st=document.createElement('style'); st.id='gp-chrome-style'; st.textContent=light.join('')+dark.join(''); document.head.appendChild(st);
 
-  var logo='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">'
-    +'<polygon points="4,20 20,20 4,7" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linejoin="round"/>'
-    +'<rect x="4" y="16.4" width="3.6" height="3.6" fill="#378ADD"/></svg>';
+  var logo="<svg viewBox='0 0 64 64' aria-hidden='true'><rect width='64' height='64' rx='14' fill='#1F6FB2'/><path d='M16 48 L48 48 L16 16 Z' fill='none' stroke='#fff' stroke-width='5' stroke-linejoin='round'/><rect x='16' y='39' width='9' height='9' fill='#F2B632'/><path d='M16 48 L48 48 L16 16 Z' fill='none' stroke='#fff' stroke-width='5' stroke-linejoin='round'/></svg>";
 
   // Central zoom (+/- and reset) for every 2-D diagram. Scales the SVG within a clipped
   // wrapper so it never overlaps the controls below. Drag/keyboard handles keep working
@@ -321,15 +324,15 @@
     }
     return '<div class="gp-switch" id="gp-switch">'
       + '<button type="button" class="gp-switch-btn" id="gp-switch-btn" aria-haspopup="true" aria-expanded="false" aria-label="Switch labs">'
-      + '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.6"/><path d="M7 16.5 L12 7.5 L17 16.5" stroke="#378ADD" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+      + logo
       + '<span>' + current + '</span><span class="gp-switch-chev">▾</span></button>'
       + '<div class="gp-switch-menu" role="menu">'
       + item('https://knovay.com/',          'Knovay home', '<svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg>', '#12305a', 'transparent')
-      + item('https://geoproof.knovay.com/', 'GeoProof',    '△', '#378ADD', 'rgba(55,138,221,.16)')
-      + item('https://physica.knovay.com/',  'Physica',     '⚛', '#a774f4', 'rgba(167,116,244,.16)')
-      + item('https://calculo.knovay.com/',  'Calculo',     '∫', '#12b886', 'rgba(18,184,134,.16)')
-      + item('https://uil.knovay.com/',      'UIL Practice', '✎', '#c99400', 'rgba(247,198,0,.22)')
-      + item('https://knovay.com/games/',    'Math Games',  '⚄', '#d05a5a', 'rgba(233,138,138,.2)')
+      + item('https://geoproof.knovay.com/', 'GeoProof', '<svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#1F6FB2"/><path d="M16 48 L48 48 L16 16 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="16" y="39" width="9" height="9" fill="#F2B632"/><path d="M16 48 L48 48 L16 16 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>', '#378ADD', 'transparent')
+      + item('https://physica.knovay.com/',  'Physica', '<svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#6C46D6"/><path d="M14 13 H50" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13 L43 42" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M19 40 A30 30 0 0 0 45 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".8"/><circle cx="43" cy="43" r="7.5" fill="#F2B632" stroke="#6C46D6" stroke-width="2"/></svg>', '#a774f4', 'transparent')
+      + item('https://calculo.knovay.com/',  'Calculo', '<svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#0E8A67"/><path d="M10 47 C22 47 26 19 54 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M13.3 46.8 L38.7 16.1" stroke="#F2B632" stroke-width="3.4" stroke-linecap="round"/><circle cx="26" cy="31.75" r="5.4" fill="#F2B632" stroke="#0E8A67" stroke-width="2"/></svg>', '#12b886', 'transparent')
+      + item('https://uil.knovay.com/',      'UIL Practice', '<svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><g transform="scale(2)"><rect width="32" height="32" rx="7" fill="#f7c600"/><path d="M8.5 23.5 L20.5 11.5 L23.5 14.5 L11.5 26.5 L7.5 27.5 Z" fill="#141518"/><path d="M21.8 10.2 L23.3 8.7 L26.3 11.7 L24.8 13.2 Z" fill="#d1121f"/></g></svg>', '#c99400', 'transparent')
+      + item('https://knovay.com/games/',    'Math Games', '<svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#A63D3D"/><rect x="14" y="14" width="16" height="16" rx="3.5" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="3.5" fill="#F2B632"/><rect x="14" y="34" width="16" height="16" rx="3.5" fill="#fff"/><rect x="34" y="34" width="16" height="16" rx="3.5" fill="#fff"/></svg>', '#d05a5a', 'transparent')
       + item('https://knovay.com/settings/', 'Settings',    '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M10.23 4.61 L10.43 1.52 L13.57 1.52 L13.77 4.61 L15.97 5.52 L18.31 3.48 L20.52 5.69 L18.48 8.03 L19.39 10.23 L22.48 10.43 L22.48 13.57 L19.39 13.77 L18.48 15.97 L20.52 18.31 L18.31 20.52 L15.97 18.48 L13.77 19.39 L13.57 22.48 L10.43 22.48 L10.23 19.39 L8.03 18.48 L5.69 20.52 L3.48 18.31 L5.52 15.97 L4.61 13.77 L1.52 13.57 L1.52 10.43 L4.61 10.23 L5.52 8.03 L3.48 5.69 L5.69 3.48 L8.03 5.52 Z M15.7 12 A3.7 3.7 0 1 0 8.3 12 A3.7 3.7 0 1 0 15.7 12 Z"/></svg>', '#4a5565', 'rgba(74,85,101,.14)')
       + '</div></div>';
   }
@@ -353,10 +356,16 @@
 
   ready(function(){
     // these run in every mode (incl. embed): light diagram canvas + keyboard a11y
-    Array.prototype.forEach.call(document.querySelectorAll('svg:not(.panel-icon)'),function(s){ s.classList.add('gp-canvas'); });
+    Array.prototype.forEach.call(document.querySelectorAll('svg:not(.panel-icon)'),function(s){ if(s.closest && s.closest('.kv-strip,.gp-header,.gp-footer,.lab-home')) return; s.classList.add('gp-canvas'); });
     setupKeyboardHandles();
     injectZoom();       // zoom in/out control on every 2-D diagram (3-D pages bring their own)
     if(EMBED) return;   // embedded widget: no header/footer/nav/share
+    if(document.querySelector('.kv-strip')){
+      document.documentElement.classList.add('gp-has-strip');
+      var placeHeader=function(){ var h=document.querySelector('.gp-header'); if(h) h.style.top=Math.max(0,40-(window.pageYOffset||0))+'px'; };
+      window.addEventListener('scroll',placeHeader,{passive:true}); window.addEventListener('resize',placeHeader);
+      setTimeout(placeHeader,0);
+    }
     if(!document.querySelector('.gp-header')){
       var header=document.createElement('header'); header.className='gp-header';
       header.innerHTML='<a class="gp-brand" href="index.html">'+logo+'<span>GeoProof</span></a>'
@@ -368,12 +377,20 @@
       wireLabSwitcher();
       wireMoreMenu();
 
-      var footer=document.createElement('footer'); footer.className='gp-footer';
-      footer.innerHTML='<span>GeoProof <span class="gp-foot-sm">- interactive geometry explorers</span></span>'
-        +'<span class="gp-dot gp-foot-sm">&middot;</span><span class="gp-foot-sm">&copy; 2026</span>'
-        +'<span class="gp-dot gp-foot-sm">&middot;</span><span class="gp-foot-sm">Press ? for shortcuts</span>'
-        +'<span class="gp-dot">&middot;</span><a href="https://knovay.com/privacy.html">Privacy</a>';
-      document.body.appendChild(footer);
+      if(!document.querySelector('.lh-foot')){
+        var footer=document.createElement('footer'); footer.className='gp-footer';
+        footer.innerHTML='<span class="gp-foot-mark">'+logo+'<b>GeoProof</b></span>'
+          +'<span class="gp-foot-sm">part of <a href="https://knovay.com/">Knovay</a></span>'
+          +'<span class="gp-dot gp-foot-sm">&middot;</span><span class="gp-foot-sm">&copy; 2026</span>'
+          +'<span class="gp-dot gp-foot-sm">&middot;</span><span class="gp-foot-sm">Press ? for shortcuts</span>'
+          +'<span class="gp-dot">&middot;</span><a href="https://knovay.com/privacy.html">Privacy</a>';
+        // full width even when the page body has side padding
+        var bs=getComputedStyle(document.body), px=function(k){ return parseFloat(bs[k])||0; };
+        footer.style.marginLeft=-(px('paddingLeft')+px('marginLeft'))+'px'; footer.style.marginRight=-(px('paddingRight')+px('marginRight'))+'px';
+        footer.style.marginBottom=-px('marginBottom')+'px';
+        footer.style.flexBasis='calc(100% + '+(px('paddingLeft')+px('marginLeft')+px('paddingRight')+px('marginRight'))+'px)';
+        document.body.appendChild(footer);
+      }
 
       var tb=document.getElementById('gp-theme-btn'); paintTheme(tb,curTheme());
       tb.addEventListener('click',function(){
@@ -389,7 +406,7 @@
     }
     // "Report an issue" button (floating, opens a comment box that emails the team)
     if(!document.getElementById('gp-report-mod')){
-      window.REPORT_SITE='GeoProof'; window.REPORT_ACCENT='#378ADD'; window.REPORT_BOTTOM='58px';
+      window.REPORT_SITE='GeoProof'; window.REPORT_ACCENT='#378ADD'; window.REPORT_BOTTOM='18px';
       var rm=document.createElement('script'); rm.src='report-issue.js'; rm.id='gp-report-mod'; rm.defer=true;
       document.head.appendChild(rm);
     }
