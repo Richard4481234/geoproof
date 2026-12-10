@@ -126,6 +126,7 @@
   var toggleWedges=document.getElementById('toggle-wedges');
 
   var COL=['#378ADD','#1D9E75','#BA7517','#993556','#6E59C7'];
+  var TEXTCOL=['#1F6FB2','#13795B','#8A5710','#993556','#6E59C7'];   /* same hues, dark enough for text (WCAG AA) */
 
   function centroid(){ var c={x:0,y:0}; pts.forEach(function(p){c.x+=p.x;c.y+=p.y;}); c.x/=5;c.y/=5; return c; }
   function isConvex(ord){ // ord: array of points in cyclic order
@@ -181,7 +182,7 @@
     statusBadge.textContent='Five tip angles sum to 180°';
     statusBadge.style.background='#FBF3E0'; statusBadge.style.color='#8a5710';
 
-    eqRow.innerHTML = tips.map(function(t,idx){ return '<span style="color:'+COL[idx]+';font-weight:700;">'+fmt(t)+'°</span>'; }).join('<span style="color:#66666c;">+</span>')
+    eqRow.innerHTML = tips.map(function(t,idx){ return '<span style="color:'+TEXTCOL[idx]+';font-weight:700;">'+fmt(t)+'°</span>'; }).join('<span style="color:#66666c;">+</span>')
                     + '<span style="color:#66666c;">=</span><span><b>'+fmt(sum)+'°</b></span>';
     detailRow.textContent='Drag any point — the individual tip angles change, but their total stays 180°.';
   }
