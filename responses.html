@@ -90,7 +90,10 @@
   const CFG = { apiKey:"AIzaSyB2YooHATeNcu_3lYzL7vOjTwpDDlP6I1U", authDomain:"geoproof-a2db0.firebaseapp.com",
     projectId:"geoproof-a2db0", storageBucket:"geoproof-a2db0.firebasestorage.app",
     messagingSenderId:"504119803431", appId:"1:504119803431:web:87f82a578f16367801d802" };
-  const OWNER = "lirichard448@gmail.com";
+  /* The owner account is recognised by the SHA-256 of its lower-cased email, so the address is not published in this page.
+     The Firestore rules are what protect the responses. */
+  const OWNER_SHA256 = "89ae760bcb348e3241b0a85120d9250b7b1f6636af66101effe0b0a777beceeb";
+  const sha256 = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 
   const app = initializeApp(CFG, "responses");
   const auth = getAuth(app);
@@ -114,7 +117,7 @@
 
   onAuthStateChanged(auth, async user => {
     if (!user){ gate.style.display="block"; panel.style.display="none"; return; }
-    if (user.email !== OWNER){
+    if ((await sha256((user.email || "").toLowerCase())) !== OWNER_SHA256){
       gate.style.display="block"; panel.style.display="none";
       gateMsg.innerHTML = '<span class="err">Signed in as ' + esc(user.email) + ', which is not the owner account.</span>';
       return;
