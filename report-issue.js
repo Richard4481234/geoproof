@@ -143,16 +143,21 @@
     if (!ov) return;
     var send = ov.querySelector(".kv-send");
     var status = ov.querySelector(".kv-status");
+    if (navigator.onLine === false) { if (status) status.textContent = "You appear to be offline, so nothing was sent. Reconnect and send again."; return; }
+    if (send && send.disabled) return;   // a send is already in flight
     if (status) status.textContent = "";
     if (send){ send.disabled = true; send.textContent = "Sending…"; }
     var payload = { message: comment, email: replyEmail, site: SITE, page: location.href, ua: navigator.userAgent };
+    var slow = setTimeout(function(){ if (status) status.textContent = "Still sending… this is taking longer than usual. Keep this open."; }, 12000);
     function fail(){
+      clearTimeout(slow);
       if (send){ send.disabled = false; send.textContent = "Send report"; }
       if (status) status.textContent = "Couldn't send just now — please try again.";
     }
+    function ok(){ clearTimeout(slow); showThanks(); }
     try {
       if (typeof window.knovayFeedback === "function") {
-        window.knovayFeedback(payload).then(showThanks, fail);
+        window.knovayFeedback(payload).then(ok, fail);
       } else { fail(); }
     } catch(e){ fail(); }
   }

@@ -25,23 +25,23 @@
   .card{background:#ffffff;border:1px solid #e2e2e2;padding:1.25rem;}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
   .cap{text-align:center;margin:34px 0 12px;}
-  .cap-eye{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8a8f98;}
+  .cap-eye{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5f6368;}
   .cap-sub{display:block;font-size:15px;color:#333;font-weight:600;margin-top:3px;}
   .scene-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#ffffff;border:1px solid #e6e6e8;touch-action:none;}
   #c3d{display:block;width:100%;cursor:grab;}
   #c3d:active{cursor:grabbing;}
   #labels{position:absolute;inset:0;pointer-events:none;}
   #labels .lb{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;background:rgba(255,255,255,0.82);padding:0 5px;border-radius:5px;white-space:nowrap;}
-  .hint{position:absolute;left:12px;bottom:10px;font-size:11px;color:#9a9aa2;background:rgba(255,255,255,0.7);padding:2px 7px;border-radius:6px;}
+  .hint{position:absolute;left:12px;bottom:10px;font-size:11px;color:#66666c;background:rgba(255,255,255,0.7);padding:2px 7px;border-radius:6px;}
   .zoom-ctrl{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:6;}
   .zoom-ctrl button{width:36px;height:36px;border-radius:9px;border:1px solid #d8d8d8;background:rgba(255,255,255,0.92);color:#1a1a1a;font-size:20px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,0.08);}
   .zoom-ctrl button:hover{border-color:#1a1a1a;background:#ffffff;}
   .zoom-ctrl button:active{transform:scale(0.94);}
   .zoom-ctrl .reset{font-size:15px;}
-  .toggle-btn{padding:6px 14px;border-radius:999px;border:1px solid #d8d8d8;background:#f4f4f5;color:#888888;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;}
+  .toggle-btn{padding:6px 14px;border-radius:999px;border:1px solid #d8d8d8;background:#f4f4f5;color:#66666c;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;}
   .toggle-btn.active{background:#1a1a1a;color:#ffffff;border-color:#1a1a1a;}
   .nest-note{text-align:center;font-size:13px;color:#4f7a2e;font-weight:600;margin-top:0.5rem;min-height:18px;}
-  .vhead{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#8a8f98;margin:1rem 0 8px;}
+  .vhead{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#5f6368;margin:1rem 0 8px;}
   .vhead span{color:#555;text-transform:none;letter-spacing:0;font-weight:600;}
   .brow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13.5px;}
   .blabel{width:96px;font-weight:700;display:flex;align-items:center;gap:7px;flex:none;}
@@ -51,13 +51,20 @@
   .bval{width:140px;text-align:right;color:#333;font-variant-numeric:tabular-nums;flex:none;}
   .bval b{font-size:15px;}
   .ratio-line{text-align:center;font-size:17px;font-weight:800;margin-top:1rem;color:#1a1a1a;letter-spacing:.01em;}
-  .ratio-line .c1{color:#c98a1e;}.ratio-line .c2{color:#2f6db0;}.ratio-line .c3{color:#4f7a2e;}
-  .sum-line{text-align:center;font-size:13px;color:#777;margin-top:0.35rem;}
+  .ratio-line .c1{color:#8a5c0a;}.ratio-line .c2{color:#2f6db0;}.ratio-line .c3{color:#4f7a2e;}
+  .sum-line{text-align:center;font-size:13px;color:#66666c;margin-top:0.35rem;}
   .slider{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600;color:#444;margin-top:1rem;}
   .slider .val{font-size:14px;color:#1a1a1a;}
   .slider input{width:220px;}
   .stage{position:relative;border-radius:12px;overflow:hidden;border:1px solid #e2e2e2;}
   .stage .card{border:none;}
+  /* dark theme: the card turns dark (site-chrome.js), so its text colours follow (Knovay 2.0 M1.5 accessibility pass) */
+  html[data-theme=dark] .cap-eye,html[data-theme=dark] .vhead{color:#a2a6af;}
+  html[data-theme=dark] .cap-sub,html[data-theme=dark] .bval,html[data-theme=dark] .vhead span,html[data-theme=dark] .sum-line{color:#c2c4ca;}
+  html[data-theme=dark] .ratio-line,html[data-theme=dark] .slider .val{color:#e6e6e8;}
+  html[data-theme=dark] .slider{color:#c2c4ca;}
+  html[data-theme=dark] .ratio-line .c1{color:#e0a64a;}html[data-theme=dark] .ratio-line .c2{color:#7fb2ec;}html[data-theme=dark] .ratio-line .c3{color:#8fc46a;}
+  html[data-theme=dark] .nest-note{color:#8fc46a;}
   .info-toggle{position:absolute;top:14px;right:14px;z-index:30;background:#1a1a1a;color:#ffffff;border:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;}
   .info-toggle:hover{background:#333333;}
   .info-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.22);opacity:0;visibility:hidden;transition:opacity .2s ease;z-index:25;}
@@ -70,13 +77,12 @@
   .info-drawer p{font-size:13.5px;line-height:1.55;color:#333333;margin:0 0 10px;}
   .formula-box{background:#f4f4f5;border-radius:8px;padding:10px 12px;text-align:center;font-size:14px;font-weight:600;margin:10px 0;color:#1a1a1a;}
 </style>
-<!--kv-strip-head-->
-<script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
+<!--kv-strip-head:overlay--><script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
-<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) .kv-strip{position:absolute;top:0;left:0;right:0}html:not(.kv-embed) body{padding-top:100px}</style>
+<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) .kv-strip{position:absolute;top:0;left:0;right:0}html:not(.kv-embed) body{padding-top:100px}</style><!--/kv-strip-head-->
 </head>
 <body>
-<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/" aria-current="page">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li></ul></div></nav>
+<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/" aria-current="page">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a href="https://knovay.com/explore/"><span class="kv-l">Search all labs</span><span class="kv-s">Search</span></a></li></ul></div></nav><!--/kv-strip-->
 <div class="widget">
 <div style="margin-bottom:12px;"><a href="index.html" style="font-size:14px;color:#1a1a1a;text-decoration:none;">&larr; GeoProof</a></div>
 <div class="stage">
@@ -151,7 +157,7 @@
 </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three-r128/three.min.js"></script>
 <script>
 (function(){
   var wrap=document.getElementById('scene-wrap'), canvas=document.getElementById('c3d'), labelsDiv=document.getElementById('labels');
@@ -167,7 +173,7 @@
   }
   readout();
 
-  if(!window.THREE){ wrap.innerHTML='<div style="padding:40px 16px;text-align:center;color:#888;font-size:14px;">3-D view needs WebGL / an internet connection. The volumes are still cone : sphere : cylinder = 1 : 2 : 3.</div>'; return; }
+  if(!window.THREE||!(function(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){return false;}})()){ wrap.innerHTML='<div class="gp-fallback" role="note" style="padding:40px 16px;text-align:center;color:#66666c;font-size:14px;">The 3-D view needs WebGL, which is turned off or unavailable in this browser. The volumes are still cone : sphere : cylinder = 1 : 2 : 3.</div>'; return; }
 
   var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));

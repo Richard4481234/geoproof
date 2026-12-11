@@ -13,7 +13,7 @@
   body{margin:0;background:#f4f4f5;color:#1a1a1a;font-family:system-ui,-apple-system,sans-serif;}
   .auth-wrap{max-width:420px;margin:0 auto;padding:40px 20px 64px;}
   .auth-card{background:#fff;border:1px solid #e2e2e2;border-radius:16px;padding:26px 24px;box-shadow:0 8px 30px rgba(0,0,0,0.05);}
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8f98;}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f6368;}
   h1{font-size:25px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 4px;}
   .sub{font-size:14px;color:#666;margin:0 0 18px;}
   .tabs{display:flex;gap:6px;background:#f0f0f2;border-radius:999px;padding:4px;margin-bottom:20px;}
@@ -29,7 +29,7 @@
   .gbtn:hover{background:#f7f7f8;border-color:#c2c2c2;}
   .gbtn:disabled{opacity:.6;cursor:default;}
   .gbtn svg{width:18px;height:18px;display:block;}
-  .divider{display:flex;align-items:center;gap:12px;margin:18px 0 2px;color:#9aa0a6;font-size:12.5px;}
+  .divider{display:flex;align-items:center;gap:12px;margin:18px 0 2px;color:#5f6368;font-size:12.5px;}
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:#e6e6e8;}
   .linkrow{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;}
   .linkbtn{background:none;border:none;color:#185FA5;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;padding:0;}
@@ -38,8 +38,8 @@
   .msg{margin-top:16px;font-size:13.5px;border-radius:10px;padding:11px 13px;display:none;}
   .msg.err{display:block;background:#fdecec;color:#a1291f;border:1px solid #f4c7c3;}
   .msg.ok{display:block;background:#eaf7ee;color:#1e7a3c;border:1px solid #b6e3c3;}
-  .backhome{display:block;text-align:center;margin-top:18px;font-size:13px;color:#888;}
-  .note{font-size:12px;color:#8a8f98;text-align:center;margin-top:14px;line-height:1.5;}
+  .backhome{display:block;text-align:center;margin-top:18px;font-size:13px;color:#66666c;}
+  .note{font-size:12px;color:#5f6368;text-align:center;margin-top:14px;line-height:1.5;}
   html[data-theme=dark] body{background:#14151a;color:#e6e6e8;}
   html[data-theme=dark] .auth-card{background:#1f2127;border-color:#2e3138;box-shadow:none;}
   html[data-theme=dark] h1{color:#f0f0f2;}
@@ -56,13 +56,12 @@
   html[data-theme=dark] .divider::before,html[data-theme=dark] .divider::after{background:#2e3138;}
   html[data-theme=dark] .linkbtn,html[data-theme=dark] a{color:#7fb2ec;}
 </style>
-<!--kv-strip-head-->
-<script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
+<!--kv-strip-head:overlay--><script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
-<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) .kv-strip{position:absolute;top:0;left:0;right:0}html:not(.kv-embed) body{padding-top:100px}</style>
+<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) .kv-strip{position:absolute;top:0;left:0;right:0}html:not(.kv-embed) body{padding-top:100px}</style><!--/kv-strip-head-->
 </head>
 <body>
-<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/" aria-current="page">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li></ul></div></nav>
+<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/" aria-current="page">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a href="https://knovay.com/explore/"><span class="kv-l">Search all labs</span><span class="kv-s">Search</span></a></li></ul></div></nav><!--/kv-strip-->
 <main class="auth-wrap">
   <div style="margin-bottom:14px;"><a href="index.html">&larr; GeoProof</a></div>
   <div class="auth-card">
@@ -99,7 +98,7 @@
     <div class="note" id="setup-note" style="display:none;">Accounts aren't switched on yet. Once the site owner finishes Firebase setup, sign-in will work here.</div>
   </div>
   <a class="backhome" href="index.html">Continue without an account &rarr;</a>
-  <p style="text-align:center;font-size:12.5px;color:#777;margin:10px 0 0">How we handle your account: <a href="https://knovay.com/privacy.html">privacy policy</a></p>
+  <p style="text-align:center;font-size:12.5px;color:#66666c;margin:10px 0 0">How we handle your account: <a href="https://knovay.com/privacy.html">privacy policy</a></p>
 </main>
 
 <script type="module">
