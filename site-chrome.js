@@ -271,7 +271,7 @@
     D+'.about h1,'+D+'.about h2,'+D+'.feature h3{color:#f0f0f2 !important;}',
     D+'.about p,'+D+'.lead{color:#c2c4ca !important;}',
     D+'.feature,'+D+'.callout,'+D+'.stat-strip .s{background:#1f2127 !important;border-color:#2e3138 !important;}',
-    D+'.feature p{color:#9aa0a6 !important;}',D+'.cta{background:#e9e9ee !important;color:#16171c !important;}',D+'hr{border-top-color:#2e3138 !important;}',
+    D+'.feature p{color:#9aa0a6 !important;}',D+'.stat-strip .l{color:#a2a6af !important;}',D+'.cta{background:#e9e9ee !important;color:#16171c !important;}',D+'hr{border-top-color:#2e3138 !important;}',
     // neutral inline text (readout rows etc.) — keep semantic colored spans intact
     D+'[style*="color:#1a1a1a"]{color:#e6e6e8 !important;}',
     D+'[style*="color:#333"]{color:#c2c4ca !important;}',
