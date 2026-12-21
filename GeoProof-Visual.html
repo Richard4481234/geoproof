@@ -49,15 +49,20 @@
 <!--kv-strip-head:overlay--><script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed";document.addEventListener("focusin",function(v){var a=v.target,u=a&&a.closest&&a.closest(".kv-strip ul");if(!u)return;var r=a.getBoundingClientRect(),q=u.getBoundingClientRect();if(r.left<q.left)u.scrollLeft-=q.left-r.left+4;else if(r.right>q.right)u.scrollLeft+=r.right-q.right+4})})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
 <style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}.kv-strip-mag{display:block;width:18px;height:18px}@media(max-width:740px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}.kv-strip li a.kv-strip-search{padding:11px 2px 8px 8px;margin-left:-8px}.kv-strip .kv-strip-search .kv-s{display:inline-flex}.kv-strip a.kv-strip-search:focus-visible{outline-offset:-3px}}@media(max-width:440px){.kv-strip ul{gap:8px}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) .kv-strip{position:absolute;top:0;left:0;right:0}html:not(.kv-embed) body{padding-top:100px}</style><!--/kv-strip-head-->
+<link rel="stylesheet" href="explorer.css">
 </head>
-<body>
-<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/" aria-current="page">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://knovay.com/linear-algebra/">Linearia</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a class="kv-strip-search" href="https://knovay.com/explore/" aria-label="Search all labs"><span class="kv-l">Search all labs</span><span class="kv-s"><svg class="kv-strip-mag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.8 12.8 17.5 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></li></ul></div></nav><!--/kv-strip-->
+<body class="kv-proof">
+<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/" aria-current="page">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://knovay.com/linear-algebra/">Linearia</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a class="kv-strip-search" href="https://knovay.com/explore/" aria-label="Search all labs"><span class="kv-l">Search all labs</span><span class="kv-s"><svg class="kv-strip-mag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.8 12.8 17.5 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></li></ul></div></nav><!--/kv-strip--><script defer src="study-entry.js" data-study="geoproof/pythagorean-theorem"></script>
+
 <div class="widget">
-<div style="margin-bottom:12px;"><a href="index.html" style="font-size:14px;color:#1a1a1a;text-decoration:none;">&larr; GeoProof</a></div>
+<header class="proof-header">
+  <div><a href="index.html">&larr; GeoProof</a><h1>The Pythagorean Theorem</h1></div>
+  <button type="button" id="info-toggle-btn" class="info-toggle">ⓘ About this theorem</button>
+</header>
 <div class="stage">
 <div class="card">
-<h1 class="sr-only">The Pythagorean Theorem</h1>
 <h2 class="sr-only">Drag any of the three handles to reshape the triangle, or type exact side lengths for a, b, and c. Each vertex shows its angle in degrees, each side shows its length, a badge reports whether the triangle is acute, right, or obtuse, and the equation a squared plus b squared compared to c squared shows equals, greater than, or less than accordingly. Toggle buttons let you show or hide the angle labels, side length labels, and area labels. An info button opens a drawer explaining the Pythagorean theorem.</h2>
+<div class="proof-diagram">
 <svg id="pyth-svg" viewBox="0 0 680 560" aria-hidden="true">
   <g id="sq-a"><polygon id="sq-a-poly" points="" fill="#378ADD" fill-opacity="0.25" stroke="#185FA5" stroke-width="1.5"></polygon><text id="sq-a-label" text-anchor="middle" dominant-baseline="middle" fill="#042C53" font-size="18" font-weight="500"></text></g>
   <g id="sq-b"><polygon id="sq-b-poly" points="" fill="#639922" fill-opacity="0.25" stroke="#3B6D11" stroke-width="1.5"></polygon><text id="sq-b-label" text-anchor="middle" dominant-baseline="middle" fill="#173404" font-size="18" font-weight="500"></text></g>
@@ -76,6 +81,8 @@
   <circle id="handle-B" class="handle" r="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"></circle>
   <circle id="handle-C" class="handle" r="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"></circle>
 </svg>
+</div>
+<div class="proof-inputs"><p class="proof-guide">Drag a point or select it and use the arrow keys.</p>
 
 <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:0.75rem;">
   <button type="button" id="toggle-angles" class="toggle-btn active">Angles</button>
@@ -88,11 +95,11 @@
 </div>
 
 <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:1rem; font-size:14px; color:#1a1a1a;">
-  <label style="display:flex; align-items:center; gap:6px;"><span class="swatch" style="background:#378ADD"></span>a <input type="number" id="input-a" min="1" step="1" class="side-input"></label>
-  <label style="display:flex; align-items:center; gap:6px;"><span class="swatch" style="background:#639922"></span>b <input type="number" id="input-b" min="1" step="1" class="side-input"></label>
-  <label style="display:flex; align-items:center; gap:6px;"><span class="swatch" style="background:#D4537E"></span>c <input type="number" id="input-c" min="1" step="1" class="side-input"></label>
+  <label style="display:flex; align-items:center; gap:6px;"><span class="swatch" style="background:#378ADD"></span>a <input type="number" id="input-a" min="0" step="any" class="side-input"></label>
+  <label style="display:flex; align-items:center; gap:6px;"><span class="swatch" style="background:#639922"></span>b <input type="number" id="input-b" min="0" step="any" class="side-input"></label>
+  <label style="display:flex; align-items:center; gap:6px;"><span class="swatch" style="background:#D4537E"></span>c <input type="number" id="input-c" min="0" step="any" class="side-input"></label>
 </div>
-<div id="tri-error" style="display:none; text-align:center; color:#c8302f; font-size:13px; margin-top:6px;">Not a valid triangle — try different lengths</div>
+<div id="tri-error" role="alert" style="display:none; text-align:center; color:#c8302f; font-size:13px; margin-top:6px;">Enter positive lengths that form a triangle. The last valid triangle is shown.</div>
 
 <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:1rem; font-size:17px; color:#1a1a1a;">
   <span><span class="swatch" style="background:#378ADD"></span>a&sup2; = <b id="a2" style="font-weight:500"></b></span>
@@ -102,8 +109,8 @@
   <span><span class="swatch" style="background:#D4537E"></span>c&sup2; = <b id="c2" style="font-weight:500"></b></span>
 </div>
 </div>
+</div>
 
-<button type="button" id="info-toggle-btn" class="info-toggle">ⓘ About this theorem</button>
 <div id="info-backdrop" class="info-backdrop"></div>
 <aside id="info-drawer" class="info-drawer">
   <button type="button" id="info-close" class="info-close" aria-label="Close">✕</button>
@@ -131,6 +138,7 @@
   var pts = { A:{x:260,y:200}, B:{x:440,y:360}, C:{x:260,y:360} };
   var minX=20,maxX=660,minY=20,maxY=540;
   var unitScale=1;
+  var typedSides=null;
   var showAngles=true, showSides=true, showAreas=true;
   function sub(p,q){return {x:p.x-q.x,y:p.y-q.y};}
   function add(p,q){return {x:p.x+q.x,y:p.y+q.y};}
@@ -145,7 +153,15 @@
     var P4=add(P2,perp), P5=add(P1,perp);
     return [P1,P2,P4,P5];
   }
-  function fmt(n){return Math.round(n).toLocaleString();}
+  function fmt(n){
+    if(Math.abs(n) < 1e-10) return '0';
+    return n.toLocaleString(undefined,{maximumSignificantDigits:7});
+  }
+  function degrees(n){
+    return Number(n.toFixed(3))+'°';
+  }
+  // A rounded angle is a label, never evidence of equality.
+  function isRight(angle){ return Math.abs(angle-90)<1e-9; }
   function ptsToStr(arr){return arr.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ');}
   function centroid(arr){
     var x=0,y=0; arr.forEach(function(p){x+=p.x;y+=p.y;}); return {x:x/arr.length,y:y/arr.length};
@@ -220,7 +236,9 @@
     var aPix=len(sub(pts.B,pts.C));
     var bPix=len(sub(pts.A,pts.C));
     var cPix=len(sub(pts.A,pts.B));
-    var a=aPix/unitScale, b=bPix/unitScale, c=cPix/unitScale;
+    var a=typedSides ? typedSides[0] : aPix/unitScale;
+    var b=typedSides ? typedSides[1] : bPix/unitScale;
+    var c=typedSides ? typedSides[2] : cPix/unitScale;
 
     var sqA=squarePoly(pts.C,pts.B,pts.A);
     var sqB=squarePoly(pts.A,pts.C,pts.B);
@@ -258,9 +276,9 @@
     b2El.textContent=fmt(b*b);
     c2El.textContent=fmt(c*c);
 
-    if(document.activeElement!==inputA) inputA.value=Math.round(a);
-    if(document.activeElement!==inputB) inputB.value=Math.round(b);
-    if(document.activeElement!==inputC) inputC.value=Math.round(c);
+    if(!typedSides) inputA.value=Number(a.toPrecision(7));
+    if(!typedSides) inputB.value=Number(b.toPrecision(7));
+    if(!typedSides) inputC.value=Number(c.toPrecision(7));
 
     var angA=angleDeg(pts.A,pts.B,pts.C);
     var angB=angleDeg(pts.B,pts.A,pts.C);
@@ -273,16 +291,16 @@
     angALabel.setAttribute('x',posA.x); angALabel.setAttribute('y',posA.y);
     angBLabel.setAttribute('x',posB.x); angBLabel.setAttribute('y',posB.y);
     angCLabel.setAttribute('x',posC.x); angCLabel.setAttribute('y',posC.y);
-    angALabel.textContent=Math.round(angA)+'°';
-    angBLabel.textContent=Math.round(angB)+'°';
-    angCLabel.textContent=Math.round(angC)+'°';
+    angALabel.textContent=degrees(angA);
+    angBLabel.textContent=degrees(angB);
+    angCLabel.textContent=degrees(angC);
     angALabel.style.display=showAngles?'block':'none';
     angBLabel.style.display=showAngles?'block':'none';
     angCLabel.style.display=showAngles?'block':'none';
 
     var maxAngle=Math.max(angA,angB,angC);
     var triType, badgeBg, badgeText;
-    if(Math.abs(maxAngle-90)<1.5){
+    if(isRight(maxAngle)){
       triType='Right triangle'; badgeBg='#EAF3DE'; badgeText='#173404';
     } else if(maxAngle>90){
       triType='Obtuse triangle'; badgeBg='#FAECE7'; badgeText='#4A1B0C';
@@ -293,7 +311,7 @@
     triBadge.style.background=badgeBg;
     triBadge.style.color=badgeText;
 
-    var isRightC=Math.abs(angC-90)<1.0;
+    var isRightC=isRight(angC);
     if(isRightC){
       eqSign.textContent='=';
       eqSign.style.color='#13795b';
@@ -318,7 +336,9 @@
   }
 
   function setTriangleFromSides(aVal,bVal,cVal){
-    var cosC=(aVal*aVal+bVal*bVal-cVal*cVal)/(2*aVal*bVal);
+    var ratio=Math.max(aVal,bVal,cVal);
+    var x=aVal/ratio, y=bVal/ratio, z=cVal/ratio;
+    var cosC=(x*x+y*y-z*z)/(2*x*y);
     cosC=Math.min(1,Math.max(-1,cosC));
     var angleCrad=Math.acos(cosC);
     var C0={x:0,y:0}, B0={x:aVal,y:0};
@@ -329,7 +349,7 @@
     var bbMaxX=Math.max.apply(null,allPts.map(function(p){return p.x;}));
     var bbMinY=Math.min.apply(null,allPts.map(function(p){return p.y;}));
     var bbMaxY=Math.max.apply(null,allPts.map(function(p){return p.y;}));
-    var bboxW=Math.max(bbMaxX-bbMinX,1e-6), bboxH=Math.max(bbMaxY-bbMinY,1e-6);
+    var bboxW=Math.max(bbMaxX-bbMinX,Number.MIN_VALUE), bboxH=Math.max(bbMaxY-bbMinY,Number.MIN_VALUE);
     var margin=24;
     var scale=Math.min((680-2*margin)/bboxW, (560-2*margin)/bboxH);
     var cx=(bbMinX+bbMaxX)/2, cy=(bbMinY+bbMaxY)/2;
@@ -342,7 +362,7 @@
 
   function onSideInput(){
     var aVal=parseFloat(inputA.value), bVal=parseFloat(inputB.value), cVal=parseFloat(inputC.value);
-    if(isNaN(aVal)||isNaN(bVal)||isNaN(cVal)||!(aVal>0&&bVal>0&&cVal>0)){
+    if(![aVal,bVal,cVal].every(function(v){return v>0 && Number.isFinite(v*v*4) && v*v>0;})){
       triError.style.display='block';
       return;
     }
@@ -351,6 +371,7 @@
       return;
     }
     triError.style.display='none';
+    typedSides=[aVal,bVal,cVal];
     setTriangleFromSides(aVal,bVal,cVal);
   }
   inputA.addEventListener('input',onSideInput);
@@ -405,10 +426,18 @@
   function onMove(e){
     if(!dragging) return;
     var p=toSvgPoint(e);
+    var prev=pts[dragging];
     pts[dragging]={
       x:Math.min(maxX,Math.max(minX,p.x)),
       y:Math.min(maxY,Math.max(minY,p.y))
     };
+    var u=sub(pts.B,pts.A), v=sub(pts.C,pts.A);
+    if(Math.min(len(u),len(v),len(sub(pts.B,pts.C)))<1 || Math.abs(u.x*v.y-u.y*v.x)<1e-6){
+      pts[dragging]=prev;
+      return;
+    }
+    triError.style.display='none';
+    typedSides=null;
     update();
   }
   function onUp(){ dragging=null; }
@@ -417,11 +446,14 @@
   elB.addEventListener('pointerdown',onDown('B'));
   elC.addEventListener('pointerdown',onDown('C'));
   svg.addEventListener('pointermove',onMove);
-  window.addEventListener('pointerup',onUp);
+  ['pointerup','pointercancel','lostpointercapture','blur'].forEach(function(type){
+    window.addEventListener(type,onUp);
+  });
 
   update();
 })();
 </script>
 <script defer src="site-chrome.js"></script>
+<script defer src="explorer-controls.js"></script>
 </body>
 </html>

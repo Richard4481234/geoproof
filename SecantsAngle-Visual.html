@@ -48,15 +48,20 @@
 <!--kv-strip-head:overlay--><script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed";document.addEventListener("focusin",function(v){var a=v.target,u=a&&a.closest&&a.closest(".kv-strip ul");if(!u)return;var r=a.getBoundingClientRect(),q=u.getBoundingClientRect();if(r.left<q.left)u.scrollLeft-=q.left-r.left+4;else if(r.right>q.right)u.scrollLeft+=r.right-q.right+4})})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
 <style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}.kv-strip-mag{display:block;width:18px;height:18px}@media(max-width:740px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}.kv-strip li a.kv-strip-search{padding:11px 2px 8px 8px;margin-left:-8px}.kv-strip .kv-strip-search .kv-s{display:inline-flex}.kv-strip a.kv-strip-search:focus-visible{outline-offset:-3px}}@media(max-width:440px){.kv-strip ul{gap:8px}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) .kv-strip{position:absolute;top:0;left:0;right:0}html:not(.kv-embed) body{padding-top:100px}</style><!--/kv-strip-head-->
+<link rel="stylesheet" href="explorer.css">
 </head>
-<body>
-<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/" aria-current="page">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://knovay.com/linear-algebra/">Linearia</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a class="kv-strip-search" href="https://knovay.com/explore/" aria-label="Search all labs"><span class="kv-l">Search all labs</span><span class="kv-s"><svg class="kv-strip-mag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.8 12.8 17.5 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></li></ul></div></nav><!--/kv-strip-->
+<body class="kv-proof">
+<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/" aria-current="page">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://knovay.com/linear-algebra/">Linearia</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a class="kv-strip-search" href="https://knovay.com/explore/" aria-label="Search all labs"><span class="kv-l">Search all labs</span><span class="kv-s"><svg class="kv-strip-mag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.8 12.8 17.5 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></li></ul></div></nav><!--/kv-strip--><script defer src="study-entry.js" data-study="geoproof/secants-angle"></script>
+
 <div class="widget">
-<div style="margin-bottom:12px;"><a href="index.html" style="font-size:14px;color:#1a1a1a;text-decoration:none;">&larr; GeoProof</a></div>
+<header class="proof-header">
+  <div><a href="index.html">&larr; GeoProof</a><h1>Intersecting Secants Angle</h1></div>
+  <button type="button" id="info-toggle-btn" class="info-toggle">ⓘ About this theorem</button>
+</header>
 <div class="stage">
 <div class="card">
-<h1 class="sr-only">Intersecting Secants Angle</h1>
 <h2 class="sr-only">From an external point P, two secant lines are drawn to a circle. Each crosses the circle twice: the first secant at near point A and far point B, the second at near point C and far point D. The two secants cut off two arcs — a far arc between B and D, and a near arc between A and C. Drag P or the two aim points on the circle. The angle at P equals half the difference of those two arcs: half of the far arc minus the near arc. The angle and both arcs are shown live. An info button opens a drawer explaining the theorem.</h2>
+<div class="proof-diagram">
 <svg id="sc-svg" viewBox="0 0 680 560" aria-hidden="true">
   <circle id="main-circle" fill="none" stroke="#c8c8cc" stroke-width="2"></circle>
   <polyline id="arc-far" fill="none" stroke="#D4537E" stroke-width="6" stroke-linecap="round" stroke-opacity="0.6"></polyline>
@@ -81,6 +86,8 @@
   <circle id="handle-P" class="handle" r="12" fill="#ffffff" stroke="#BA7517" stroke-width="2.5"></circle>
   <text id="tag-P" text-anchor="middle" dominant-baseline="middle" fill="#7A4D0B" font-size="14" font-weight="700">P</text>
 </svg>
+</div>
+<div class="proof-inputs"><p class="proof-guide">Drag a point or select it and use the arrow keys.</p>
 
 <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:0.75rem;">
   <button type="button" id="toggle-angle" class="toggle-btn active">Angle at P</button>
@@ -97,8 +104,8 @@
 <div id="eq-row" style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:0.6rem; font-size:15px; color:#1a1a1a;"></div>
 <div style="text-align:center; font-size:13px; color:#66666c; margin-top:0.6rem;">Drag P farther out and the angle shrinks; slide it onto the circle and the two arcs meet — the angle becomes an inscribed angle.</div>
 </div>
+</div>
 
-<button type="button" id="info-toggle-btn" class="info-toggle">ⓘ About this theorem</button>
 <div id="info-backdrop" class="info-backdrop"></div>
 <aside id="info-drawer" class="info-drawer">
   <button type="button" id="info-close" class="info-close" aria-label="Close">✕</button>
@@ -287,7 +294,9 @@
   hQ1.addEventListener('pointerdown',onDown('Q1'));
   hQ2.addEventListener('pointerdown',onDown('Q2'));
   svg.addEventListener('pointermove',onMove);
-  window.addEventListener('pointerup',onUp);
+  ['pointerup','pointercancel','lostpointercapture','blur'].forEach(function(type){
+    window.addEventListener(type,onUp);
+  });
 
   toggleAngle.addEventListener('click',function(){ showAngle=!showAngle; toggleAngle.classList.toggle('active',showAngle); update(); });
   toggleArcs.addEventListener('click',function(){ showArcs=!showArcs; toggleArcs.classList.toggle('active',showArcs); update(); });
@@ -310,5 +319,6 @@
 })();
 </script>
 <script defer src="site-chrome.js"></script>
+<script defer src="explorer-controls.js"></script>
 </body>
 </html>
