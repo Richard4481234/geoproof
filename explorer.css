@@ -17,6 +17,9 @@ body.kv-proof { background:var(--proof-bg) !important; color:var(--proof-ink); m
 .kv-proof .widget .stage { border:1px solid var(--proof-line) !important; border-radius:16px; box-shadow:0 10px 30px -24px #152d4a70; }
 .kv-proof .widget .stage .card { background:var(--proof-paper) !important; border:0; padding:0; display:grid; grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr); align-items:stretch; }
 .kv-proof .proof-diagram { min-width:0; padding:12px; align-content:center; background:#fff; color:#162436; }
+/* The diagram keeps its white surface in both themes. */
+.kv-proof .proof-diagram .cap-eye { color:#465d75; }
+.kv-proof .proof-diagram .cap-sub { color:inherit; }
 .kv-proof .proof-diagram .gp-zoom-host { position:relative; }
 .kv-proof .proof-diagram .gp-zoom-ctrl { display:flex; flex-direction:row; position:static; justify-content:center; gap:6px; margin:8px auto 0; }
 .kv-proof .gp-zoom-ctrl button, .kv-proof .zoom-ctrl button { width:38px; height:38px; border:1px solid #c4d4e4; color:#174e85; background:#f5f9ff; }
