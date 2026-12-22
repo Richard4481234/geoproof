@@ -555,10 +555,13 @@
       if(svg.getAttribute('aria-hidden')==='true'){ svg.removeAttribute('aria-hidden'); }
       if(!svg.getAttribute('role')){ svg.setAttribute('role','group'); svg.setAttribute('aria-label','Interactive diagram. Tab to a point, then use the arrow keys to move it; hold Shift for fine steps.'); }
       function tag(){
-        Array.prototype.forEach.call(svg.querySelectorAll('.handle'),function(h){
+        Array.prototype.forEach.call(svg.querySelectorAll('.handle'),function(h,i){
           if(h.getAttribute('tabindex')!=='0'){
             h.setAttribute('tabindex','0'); h.setAttribute('role','button');
-            if(!h.getAttribute('aria-label')) h.setAttribute('aria-label','Draggable point — focus and use arrow keys to move (hold Shift for fine steps)');
+            var name=h.id.replace(/^(handle-|h-?)(?=[A-Z]$)/,'');
+            if(!/^[A-Z]$/.test(name)) name=String(i+1);
+            if(!h.getAttribute('aria-label')) h.setAttribute('aria-label','Point '+name+'. Use arrow keys to move'+(svg.dataset.gridStep?' one step.':'. Hold Shift for fine steps.'));
+            h.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown');
           }
         });
       }
@@ -566,7 +569,8 @@
       if(window.MutationObserver){ try{ new MutationObserver(tag).observe(svg,{childList:true,subtree:true}); }catch(e){} }
       svg.addEventListener('keydown',function(e){
         var h=e.target; if(!h||!h.classList||!h.classList.contains('handle')) return;
-        var step=e.shiftKey?1:5, dx=0, dy=0;
+        // A sub-grid movement snaps straight back on integer lattices.
+        var step=Number(svg.dataset.gridStep) || (e.shiftKey?1:5), dx=0, dy=0;
         if(e.key==='ArrowLeft')dx=-step; else if(e.key==='ArrowRight')dx=step;
         else if(e.key==='ArrowUp')dy=-step; else if(e.key==='ArrowDown')dy=step; else return;
         e.preventDefault(); nudgeHandle(svg,h,dx,dy);
@@ -578,7 +582,7 @@
     var sb=svg.getBoundingClientRect(), vb=svg.viewBox&&svg.viewBox.baseVal;
     var sx=sb.width/((vb&&vb.width)||680), sy=sb.height/((vb&&vb.height)||560);
     var tx=cx+dxU*sx, ty=cy+dyU*sy;
-    function fire(el,type,x,y){ try{ el.dispatchEvent(new PointerEvent(type,{clientX:x,clientY:y,bubbles:true,cancelable:true,pointerId:1,pointerType:'mouse',isPrimary:true})); }catch(e){} }
+    function fire(el,type,x,y){ try{ el.dispatchEvent(new PointerEvent(type,{clientX:x,clientY:y,bubbles:true,cancelable:true,pointerId:2147483646,pointerType:'mouse',isPrimary:true})); }catch(e){} }
     fire(h,'pointerdown',cx,cy);   // page's handler sets the active handle
     fire(svg,'pointermove',tx,ty); // page's handler moves it (bubbles to window too)
     fire(svg,'pointerup',tx,ty);   // release
